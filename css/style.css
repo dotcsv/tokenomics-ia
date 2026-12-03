@@ -923,3 +923,13 @@ body:has(.slide.active[data-slide="infra"]) .slide[data-slide="network"] { trans
 .us-pulse { transform-box: fill-box; transform-origin: center; opacity: 0; }
 .slide.active .us-pulse { animation: us-pulse 2.4s ease-out infinite; }
 @keyframes us-pulse { 0% { transform: scale(1); opacity: .9; } 100% { transform: scale(3.4); opacity: 0; } }
+
+/* ---------- 12 · La paradoja de Jevons ---------- */
+.jv { position: absolute; inset: 0; }
+.jv-pic { position: absolute; left: 150px; top: 165px; width: 520px; margin: 0; }
+.jv-pic img { display: block; width: 100%; border-radius: 22px; filter: sepia(.18) brightness(.94); box-shadow: 0 30px 80px rgba(0,0,0,.5); }
+.jv-pic figcaption { margin-top: 22px; text-align: center; font-family: var(--font-mono); font-size: 22px; letter-spacing: .06em; color: var(--muted); }
+.jv-main { position: absolute; left: 790px; top: 0; bottom: 60px; width: 1000px; display: flex; flex-direction: column; justify-content: center; }
+.jv-main h2 { font-family: var(--font-display); font-weight: 600; font-size: 96px; line-height: 1; letter-spacing: -.03em; margin: 0 0 64px; }
+.jv-main h2 em { font-style: normal; color: var(--c3); }
+.jv-main .quote p { font-size: 58px; }

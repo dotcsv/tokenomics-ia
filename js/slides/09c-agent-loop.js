@@ -63,7 +63,7 @@
 
   Deck.register({
     id: 'agent-loop',
-    steps: 4,
+    steps: 5,
     html: `
       ${Tpl.head({ n: '09', kicker: 'Bucle agéntico', title: 'Un agente da muchas vueltas' })}
       <div class="ag">
@@ -79,7 +79,7 @@
           <text class="ag-k1" x="${CX}" y="${CY + 74}">de ${N}</text>
         </svg>
         <div class="ag-card ag-log"><div class="ag-view"><div class="ag-scroll">${logHtml}</div></div></div>
-        <div class="ag-sum frag" data-in="3" style="--d:500ms">
+        <div class="ag-sum frag" data-in="4" style="--d:500ms">
           <div class="th-bar" style="--c:var(--c5);--w:${BAR_W}px"><span>Lee</span><i></i><b>${num(READ)} tokens</b></div>
           <div class="th-bar" style="--c:var(--c1);--w:${Math.max(5, Math.round(BAR_W * WRITE / READ))}px"><span>Escribe</span><i></i><b>${num(WRITE)} tokens</b></div>
           <p>En cada vuelta relee todo lo anterior: el ${Math.round(READ / (READ + WRITE) * 100)} % son tokens de entrada</p>
@@ -143,9 +143,9 @@
       const tw = ctx.tw(instant), { root } = ctx;
       ctx.snd = !instant;
       if (!instant) Sfx.cancel();
-      root.classList.toggle('ag-done', s >= 3);
-      // Paso 1: una vuelta despacio, para leerla. Paso 2: las otras diecinueve, cada vez más deprisa.
-      const target = s >= 2 ? N : s === 1 ? 1 : 0;
+      root.classList.toggle('ag-done', s >= 4);
+      // Pasos 1 y 2: una vuelta cada uno, despacio, para leerlas (con pausa entre ambas). Paso 3: las otras dieciocho, cada vez más deprisa.
+      const target = s >= 3 ? N : Math.max(0, s);
       const big = Math.abs(target - ctx.st.p) > 1.5;
       tw('p', { p: target }, { duration: big ? 14000 : 7000, delay: dir > 0 && s === 1 ? 900 : 0, easing: big ? E.inOutSine : E.linear });
     },
