@@ -1,4 +1,4 @@
-// 04 · 2023: multimodales (copia de la diapositiva 8 de la ponencia). Va justo antes del ejemplo de imagen y vídeo.
+// 05 · 2023: multimodales (copia de la diapositiva 8 de la ponencia). Va justo antes del ejemplo de imagen y vídeo.
 (() => {
   const { A, year, lines, slide } = Pn;
 

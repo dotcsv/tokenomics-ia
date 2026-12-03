@@ -12,10 +12,12 @@ const Pn = (() => {
   };
   const lines = (words, x, cys, size, lh) => words.map((w, i) =>
     `<p class="pn-title" style="left:${x}px;top:${cys[i]}px;font-size:${size}px;line-height:${lh}px"><span style="--d:${1250 + i * 160}ms">${w}</span></p>`).join('');
-  const level = html => `<i class="pn-fade-blue"></i><p class="pn-level"><span style="--d:900ms">${html}</span></p>`;
-  const slide = (id, kicker, title, bg, body) => Deck.register({
+  // (dark: el degradado del pie es oscuro y translúcido en vez de azul, como en las diapositivas 15 y 19)
+  const level = (html, dark) => `<i class="pn-fade-blue${dark ? ' pn-fade-dark' : ''}"></i><p class="pn-level"><span style="--d:900ms">${html}</span></p>`;
+  const slide = (id, kicker, title, bg, body, extra = {}) => Deck.register({
     id, steps: 1, kicker, title, replay: true,
     html: `<div class="pn frag" data-in="0" style="background:${bg}">${body}</div>`,
+    ...extra,
   });
   return { A, year, lines, level, slide };
 })();

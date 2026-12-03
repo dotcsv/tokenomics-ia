@@ -57,7 +57,7 @@
           <p class="pn-year" style="left:63px;top:132.5px;font-size:139px"><span class="pn-up" style="--d:500ms">202<i>2</i></span></p>
           <p class="pn-title" style="left:63px;top:309px;font-size:128px;line-height:154px"><span style="--d:1250ms">LLEGA</span></p>
           <p class="pn-title" style="left:63px;top:463px;font-size:128px;line-height:154px"><span style="--d:1410ms">CHATGPT</span></p>
-          <div class="pn-robot pn-logo" style="left:72px;top:690px;width:230px;height:230px;--d:1600ms"><svg viewBox="0 0 24 24"><filter id="pn-thin"><feMorphology operator="erode" radius=".3"/></filter><path d="${OPENAI}" filter="url(#pn-thin)"/></svg></div>
+          <div class="pn-robot pn-logo" style="left:66px;top:700px;width:210px;height:210px;--d:1600ms"><svg viewBox="0 0 24 24"><path d="${OPENAI}"/></svg></div>
         </div>
         <div class="composer pn-composer">
           <span class="ph">Pregunta lo que quieras</span>

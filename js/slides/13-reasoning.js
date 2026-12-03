@@ -10,11 +10,11 @@
     { name: 'Sistema de varios agentes', note: 'varios agentes en paralelo', v: 15, label: '≈15×', c: 'c4', step: 3 },
   ];
 
-  const VW = 1640, VH = 560;
-  const M = { l: 470, r: 160, t: 30, b: 20 };
+  const VW = 1640, VH = 760;
+  const M = { l: 580, r: 220, t: 30, b: 20 };
   const W = VW - M.l - M.r, H = VH - M.t - M.b;
   const x = scale(0, 16, M.l, M.l + W);
-  const RH = H / ROWS.length, BH = 56;
+  const RH = H / ROWS.length, BH = 78;
 
   Deck.register({
     id: 'reasoning',
@@ -32,10 +32,10 @@
       const rows = ROWS.map((r, k) => {
         const cy = M.t + RH * k + RH / 2;
         const g = el('g', {}, svg);
-        el('text', { x: M.l - 30, y: cy - 2, 'text-anchor': 'end', class: 'label-strong', style: 'font-size:28px' }, g).textContent = r.name;
-        el('text', { x: M.l - 30, y: cy + 26, 'text-anchor': 'end', style: 'font-size:18px' }, g).textContent = r.note;
+        el('text', { x: M.l - 30, y: cy - 4, 'text-anchor': 'end', class: 'label-strong', style: 'font-size:38px' }, g).textContent = r.name;
+        el('text', { x: M.l - 30, y: cy + 32, 'text-anchor': 'end', style: 'font-size:23px' }, g).textContent = r.note;
         const bar = el('rect', { x: M.l, y: cy - BH / 2, height: BH, rx: 8, style: `fill:var(--${r.c});fill-opacity:.85` }, g);
-        const val = el('text', { y: cy + 14, class: 'label-strong', style: `font-size:40px;fill:var(--${r.c})` }, g);
+        const val = el('text', { y: cy + 19, class: 'label-strong', style: `font-size:54px;fill:var(--${r.c})` }, g);
         val.textContent = r.label;
         return { r, g, bar, val };
       });

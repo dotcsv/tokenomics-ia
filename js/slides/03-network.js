@@ -49,7 +49,7 @@
     id: 'network',
     steps: 4,
     html: `
-      ${Tpl.head({ n: '03', kicker: 'Quién escribe', title: 'Una red neuronal predice el siguiente token', sub: 'Lee toda la secuencia, calcula un token más, lo añade… y vuelve a empezar' })}
+      ${Tpl.head({ n: '03', kicker: 'Cómo genera una red neuronal, token a token', title: 'Una red neuronal predice el siguiente token', sub: 'Lee toda la secuencia, calcula un token más, lo añade… y vuelve a empezar' })}
       <svg class="chart net" viewBox="0 0 ${VW} ${VH}"></svg>`,
 
     setup(root) {

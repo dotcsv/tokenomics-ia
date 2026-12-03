@@ -12,8 +12,8 @@
     { rate: 40, label: '40× al año · Epoch AI (nivel GPT-4)', c: 'c4' },
   ];
 
-  const VW = 1640, VH = 600;
-  const M = { l: 120, r: 360, t: 20, b: 60 };
+  const VW = 1640, VH = 780;
+  const M = { l: 120, r: 360, t: 30, b: 70 };
   const W = VW - M.l - M.r, H = VH - M.t - M.b;
   const x = scale(2023, 2026, M.l, M.l + W);
   const yl = scale(-3, 2, M.t + H, M.t);
@@ -38,7 +38,7 @@
         el('text', { x: M.l - 20, y: y(v) + 6, 'text-anchor': 'end' }, grid).textContent = money(v);
       });
       [2023, 2024, 2025, 2026].forEach(t => {
-        el('text', { x: x(t), y: M.t + H + 42, 'text-anchor': 'middle' }, grid).textContent = t;
+        el('text', { x: x(t), y: M.t + H + 48, 'text-anchor': 'middle' }, grid).textContent = t;
       });
 
       // Ritmos de caída (líneas discontinuas desde GPT-4)
@@ -46,7 +46,7 @@
         const g = el('g', {}, svg);
         const ln = el('line', { x1: x(P1.t), y1: y(P1.v), style: `stroke:var(--${tr.c});stroke-width:2.5;stroke-dasharray:8 8` }, g);
         const end = P1.v / Math.pow(tr.rate, YRS);
-        const tx = el('text', { x: x(P2.t) + 24, y: y(end) + 6, style: `fill:var(--${tr.c});font-size:19px` }, g);
+        const tx = el('text', { x: x(P2.t) + 24, y: y(end) + 6, style: `fill:var(--${tr.c});font-size:20px` }, g);
         tx.textContent = tr.label;
         return { tr, g, ln, tx, end };
       });
@@ -59,9 +59,9 @@
         const g = el('g', { transform: `translate(${x(p.t)},${y(p.v)})` }, svg);
         el('circle', { r: 22, style: `fill:var(--${c});opacity:.2` }, g);
         el('circle', { r: 9, style: `fill:#fff;stroke:var(--${c});stroke-width:4` }, g);
-        const lx = below ? 0 : 28, ly = below ? 56 : -8, anchor = below ? 'middle' : 'start';
-        el('text', { x: lx, y: ly, 'text-anchor': anchor, class: 'label-strong', style: 'font-size:30px' }, g).textContent = money(p.v);
-        el('text', { x: lx, y: ly + 26, 'text-anchor': anchor, style: 'font-size:18px' }, g).textContent = `${p.name} · ${p.date}`;
+        const lx = below ? 0 : 28, ly = below ? 66 : -26, anchor = below ? 'middle' : 'start';
+        el('text', { x: lx, y: ly, 'text-anchor': anchor, class: 'label-strong', style: 'font-size:38px' }, g).textContent = money(p.v);
+        el('text', { x: lx, y: ly + 32, 'text-anchor': anchor, style: 'font-size:22px' }, g).textContent = `${p.name} · ${p.date}`;
         return g;
       };
       const d1 = dot(P1, 'c1', false);
@@ -69,8 +69,8 @@
 
       // Contador
       const stat = el('g', { transform: `translate(${M.l + W * 0.52},${y(10)})` }, svg);
-      const statNum = el('text', { class: 'label-strong', style: 'font-size:96px;fill:var(--c2)' }, stat);
-      el('text', { y: 40, style: 'font-size:22px' }, stat).textContent = 'más barato en dos años y medio';
+      const statNum = el('text', { class: 'label-strong', style: 'font-size:124px;fill:var(--c2)' }, stat);
+      el('text', { y: 50, style: 'font-size:27px' }, stat).textContent = 'más barato en dos años y medio';
 
       const st = { p1: 0, drop: 0, trend: 0 };
 

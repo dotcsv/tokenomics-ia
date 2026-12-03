@@ -1,4 +1,4 @@
-// 05 · Multimodal: una imagen se trocea en parches y cada parche es un token; un vídeo es una imagen
+// 06 · Multimodal: una imagen se trocea en parches y cada parche es un token; un vídeo es una imagen
 // que avanza en el tiempo, así que se trocea en cubitos (espacio × tiempo), que también son tokens.
 (() => {
   const { clamp } = SVG;
@@ -38,7 +38,7 @@
     id: 'multimodal',
     steps: 6,
     html: `
-      ${Tpl.head({ n: '05', kicker: 'Multimodal', title: 'También las imágenes y el vídeo son tokens', sub: 'Todo lo que entra en el modelo se trocea primero' })}
+      ${Tpl.head({ n: '06', kicker: 'Multimodal', title: 'También las imágenes y el vídeo son tokens', sub: 'Todo lo que entra en el modelo se trocea primero' })}
       <div class="mm">
         <div class="mm-col mm-img frag" data-in="0" style="--d:400ms">
           <div class="mm-stage"><i class="mm-whole" style="background-image:url(${IMG});background-size:${BW.toFixed(1)}px ${BH.toFixed(1)}px;background-position:${(-BX).toFixed(1)}px ${(-BY).toFixed(1)}px"></i>${patches}</div>
