@@ -45,15 +45,25 @@
     setup(root) {
       const svg = root.querySelector('svg');
       const defs = el('defs', {}, svg);
-      const ga = el('linearGradient', { id: 'us-area', x1: 0, y1: 0, x2: 0, y2: 1 }, defs);
-      el('stop', { offset: '0%', style: 'stop-color:var(--c2);stop-opacity:.4' }, ga);
-      el('stop', { offset: '100%', style: 'stop-color:var(--c2);stop-opacity:0' }, ga);
+      // La curva y su relleno toman el color del paradigma por el que pasan (degradado horizontal en px del gráfico)
+      const gl = el('linearGradient', { id: 'us-line', gradientUnits: 'userSpaceOnUse', x1: M.l, y1: 0, x2: M.l + W, y2: 0 }, defs);
+      ERAS.forEach(e => [e.t0 + .12, e.t1 - .12].forEach(t => el('stop', { offset: ((x(Math.max(e.t0, Math.min(e.t1, t))) - M.l) / W * 100).toFixed(2) + '%', style: `stop-color:${e.c}` }, gl)));
+      const gf = el('linearGradient', { id: 'us-fade', x1: 0, y1: 0, x2: 0, y2: 1 }, defs);
+      el('stop', { offset: '0%', style: 'stop-color:#fff;stop-opacity:.42' }, gf);
+      el('stop', { offset: '100%', style: 'stop-color:#fff;stop-opacity:0' }, gf);
+      el('rect', { x: 0, y: M.t, width: VW, height: H, fill: 'url(#us-fade)' }, el('mask', { id: 'us-mask', maskUnits: 'userSpaceOnUse', x: 0, y: 0, width: VW, height: VH }, defs));
+      ERAS.forEach((e, i) => {
+        const g = el('linearGradient', { id: 'us-era' + i, x1: 0, y1: 0, x2: 0, y2: 1 }, defs);
+        el('stop', { offset: '0%', style: `stop-color:${e.c};stop-opacity:.2` }, g);
+        el('stop', { offset: '55%', style: `stop-color:${e.c};stop-opacity:.05` }, g);
+        el('stop', { offset: '100%', style: `stop-color:${e.c};stop-opacity:.015` }, g);
+      });
       const clip = el('clipPath', { id: 'us-clip' }, defs);
       const clipRect = el('rect', { x: 0, y: 0, width: 0, height: VH }, clip);
 
       const grid = el('g', { class: 'frag', 'data-in': 0, style: '--d:400ms' }, svg);
       [0, 50, 100, 150, 200].forEach((v, i) => {
-        el('line', { class: (v ? 'gridline' : 'baseline') + ' draw-x', style: `--i:${i}`, x1: M.l, x2: M.l + W, y1: y(v), y2: y(v) }, grid);
+        el('line', { class: (v ? 'gridline' : 'baseline') + ' draw-x', style: `--i:${i}${v ? ';opacity:.45' : ''}`, x1: M.l, x2: M.l + W, y1: y(v), y2: y(v) }, grid);
         el('text', { x: M.l - 20, y: y(v) + 6, 'text-anchor': 'end' }, grid).textContent = num(v);
       });
       [2023, 2024, 2025, 2026, 2027].forEach(t => {
@@ -63,20 +73,23 @@
       ERAS.forEach((e, i) => {
         const g = el('g', { class: 'frag', 'data-in': 0, style: `--d:${700 + i * 220}ms` }, svg);
         const x0 = x(e.t0) + (i ? 3 : 0), w = x(e.t1) - x0 - 3;
-        el('rect', { x: x0, y: M.t - 50, width: w, height: H + 50, rx: 10, style: `fill:${e.c};opacity:.07` }, g);
-        el('rect', { x: x0, y: M.t - 50, width: w, height: 5, rx: 2.5, style: `fill:${e.c}` }, g);
-        if (i) el('text', { x: x0 + 16, y: M.t - 14, style: `fill:${e.c};font-size:22px;letter-spacing:.04em` }, g).textContent = e.name;
+        el('rect', { x: x0, y: M.t - 56, width: w, height: H + 56, rx: 12, fill: `url(#us-era${i})` }, g);
+        el('rect', { x: x0, y: M.t - 56, width: w, height: 4, rx: 2, style: `fill:${e.c};filter:drop-shadow(0 0 10px ${e.c})` }, g);
+        if (i) el('text', { x: x0 + 18, y: M.t - 18, style: `fill:${e.c};font-size:21px;letter-spacing:.12em;text-transform:uppercase` }, g).textContent = e.name;
       });
 
       const pts = DATA.map(d => [x(d.t), y(d.v)]);
       const curve = el('g', { 'clip-path': 'url(#us-clip)' }, svg);
-      el('path', { d: line(pts) + `L${pts.at(-1)[0]},${y(0)}L${pts[0][0]},${y(0)}Z`, fill: 'url(#us-area)' }, curve);
-      el('path', { d: line(pts), fill: 'none', style: 'stroke:var(--c2);stroke-width:5;stroke-linejoin:round' }, curve);
+      el('path', { d: line(pts) + `L${pts.at(-1)[0]},${y(0)}L${pts[0][0]},${y(0)}Z`, fill: 'url(#us-line)', mask: 'url(#us-mask)' }, curve);
+      el('path', { d: line(pts), fill: 'none', style: 'stroke:url(#us-line);stroke-width:14;stroke-linejoin:round;stroke-linecap:round;opacity:.45;filter:blur(12px)' }, curve);
+      el('path', { d: line(pts), fill: 'none', style: 'stroke:url(#us-line);stroke-width:5;stroke-linejoin:round;stroke-linecap:round' }, curve);
 
       const marks = DATA.map((d, k) => {
         const g = el('g', { transform: `translate(${x(d.t)},${y(d.v)})` }, svg);
-        el('circle', { r: 8, style: 'fill:#fff;stroke:var(--c2);stroke-width:4' }, g);
         const last = k === DATA.length - 1, first = d.v < 10;   // (los puntos pegados al eje llevan el rótulo encima)
+        const col = ERAS.find(e => d.t < e.t1).c;
+        if (last) el('circle', { r: 9, class: 'us-pulse', style: `fill:none;stroke:${col};stroke-width:2` }, g);
+        el('circle', { r: last ? 9 : 7, style: `fill:#0b0d14;stroke:${col};stroke-width:4` }, g);
         el('text', { x: last ? 22 : first ? -40 : -14, y: last ? 14 : first ? -46 : -26, 'text-anchor': last || first ? 'start' : 'end', class: 'label-strong', style: `font-size:${last ? 52 : 28}px` }, g).textContent = num(d.v);
         el('text', { x: last ? 22 : first ? -40 : -14, y: last ? 46 : first ? -20 : 4, 'text-anchor': last || first ? 'start' : 'end', style: 'font-size:20px' }, g).textContent = d.label;
         return g;
@@ -84,8 +97,8 @@
 
       // Cifras clave
       const stats = el('g', { class: 'frag', 'data-in': 2, style: '--d:200ms' }, svg);
-      el('text', { x: M.l + 60, y: M.t + 150, class: 'label-strong', style: 'font-size:124px;fill:var(--c2)' }, stats).textContent = '×19.000';
-      el('text', { x: M.l + 60, y: M.t + 198, style: 'font-size:24px' }, stats).textContent = 'más tokens a la semana desde enero de 2024';
+      el('text', { x: M.l + 60, y: M.t + 150, class: 'label-strong', style: 'font-size:132px;fill:#fff;letter-spacing:-.02em' }, stats).textContent = '×19.000';
+      el('text', { x: M.l + 64, y: M.t + 200, style: 'font-size:23px;letter-spacing:.04em' }, stats).textContent = 'más tokens a la semana desde enero de 2024';
 
       const st = { draw: 0 };
       function draw() {

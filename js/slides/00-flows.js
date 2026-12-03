@@ -391,7 +391,6 @@
       <div class="flows-title">
         <h1 class="cover-title tk-title frag" data-in="${TITLE}">${TITLE_TOKENS.map(([t, c], i) =>
           `<span class="frag${t.startsWith(' ') ? ' sp' : ''}" data-in="${TITLE}" style="--c:var(--${c});--d:${2300 + i * 170}ms">${t.trim()}</span>`).join('')}</h1>
-        <p class="cover-sub frag" data-in="${TITLE}" style="--d:3900ms">¿Por qué cada token <b>es más barato</b> y, aun así, <b>gastamos más que nunca</b>?</p>
       </div>`,
 
     setup(root) {

@@ -918,3 +918,8 @@ body:has(.slide.active[data-slide="infra"]) .slide[data-slide="network"] { trans
 .if-bar.frag, .if-bar { display: flex; grid-template-columns: none; gap: 4px; margin-top: 8px; }
 .if-bar u { text-decoration: none; min-width: 0; padding: 9px 12px; border-radius: 8px; font-family: var(--font-mono); font-size: 20px; white-space: nowrap; color: #fff; background: color-mix(in srgb, var(--c) 32%, #0b0d13); box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--c) 75%, transparent); }
 .if-note { margin: 2px 0 0; font-family: var(--font-mono); font-size: 16px; line-height: 1.45; color: var(--muted); }
+
+/* Consumo: el último punto late */
+.us-pulse { transform-box: fill-box; transform-origin: center; opacity: 0; }
+.slide.active .us-pulse { animation: us-pulse 2.4s ease-out infinite; }
+@keyframes us-pulse { 0% { transform: scale(1); opacity: .9; } 100% { transform: scale(3.4); opacity: 0; } }
