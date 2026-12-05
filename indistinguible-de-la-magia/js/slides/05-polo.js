@@ -914,6 +914,7 @@
 
     // ----- Robots: humanoides de varios modelos, perros y drones -----
     const robots = [];   // cada uno es una función (segundos) que lo coloca
+    let viaje = 0;       // segundos de viaje de la cámara: el dron y el perro de la sala actúan a su compás
     let ovacion = 0;     // 0…1: el público aplaude cuando la cámara vuelve a la sala
     robots.push(seg => { m.agua.bumpMap.offset.set(seg * .035, seg * .021); });   // el agua de la fuente se mueve
     {
@@ -1159,6 +1160,26 @@
       { const D = dron(int, 1); robots.push(seg => vuela(D, seg, -3.1 + Math.sin(seg * .31) * .8, 6.3 + Math.sin(seg * .9) * .18, -29 + Math.sin(seg * .23) * 4, Math.sin(seg * .2) * .8 + Math.PI, .04, Math.cos(seg * .31) * .08)); }
       // Junto a la puerta, uno que saluda al que entra
       { const H = humano(2, ext, false); H.g.position.set(4.1, .03, 4.4); H.g.rotation.y = -.25; mancha(H.g, 1.0, 1.0); robots.push(seg => saluda(H, seg)); }
+      // Un dron que graba al ponente desde lo alto, se lanza hacia la cámara, le pasa rozando por la derecha y se queda
+      // suspendido sobre las butacas. Va con el reloj del viaje, así que siempre cruza en el mismo momento
+      { const D = dron(int, .9), T = [0, 6.5, 8.3, 9.6, 11, 13, 15.5];
+        const c = new THREE.CatmullRomCurve3([[-3.6, 3.9, -40.8], [-3.6, 3.9, -40.8], [-2.0, 3.25, -37.6], [-.1, 2.95, -33.9], [1.6, 3.4, -30.5], [2.9, 4.4, -31.6], [2.6, 4.8, -35]].map(q => new THREE.Vector3(...q)), false, 'centripetal');
+        const en = (t, v) => { t = Math.min(T[T.length - 1], Math.max(0, t)); let i = 0; while (i < T.length - 2 && t > T[i + 1]) i++; let k = (t - T[i]) / (T[i + 1] - T[i]);
+          if (i === 1) k = Math.pow(k, 1.7); if (i === T.length - 2) k = 1 - Math.pow(1 - k, 1.7); return c.getPoint((i + k) / (T.length - 1), v); };
+        const a = new THREE.Vector3(), b = new THREE.Vector3();
+        robots.push(seg => { en(viaje, a); en(viaje + .08, b); const dx = b.x - a.x, dz = b.z - a.z, v = Math.hypot(dx, dz) / .08, k = ss(v / 1.2);
+          const rumbo = Math.atan2(dx * k + .12 * (1 - k), dz * k + (1 - k)), quieto = 1 - k;
+          vuela(D, seg, a.x + Math.sin(seg * .7) * .06 * quieto, a.y + Math.sin(seg * 1.1) * .07 * quieto, a.z, rumbo, .16 * Math.min(1, v / 3), 0); }); }
+      // Un perro que llega por el lateral, cruza por delante del escenario, enfila el pasillo hacia la salida detrás de la
+      // cámara y al acabar las butacas tuerce a la derecha (del cuadro) y se sienta
+      { const D = perro(GRIS, int, false); mancha(D.g, .7, 1.2);
+        const recta = (x0, z0, x1, z1) => { const L = Math.hypot(x1 - x0, z1 - z0), an = Math.atan2(x1 - x0, z1 - z0); return { L, en: d => [x0 + (x1 - x0) * d / L, z0 + (z1 - z0) * d / L, an] }; };
+        const arco = (cx, cz, R, a0, giro) => { const L = R * Math.abs(giro), g = Math.sign(giro); return { L, en: d => { const an = a0 + giro * d / L; return [cx - R * g * Math.cos(an), cz + R * g * Math.sin(an), an]; } }; };
+        const H = Math.PI / 2, tramos = [recta(-4.9, -14, -4.9, -37.2), arco(-3.7, -37.2, 1.2, Math.PI, -H), recta(-3.7, -38.4, -1.2, -38.4), arco(-1.2, -37.2, 1.2, H, -H),
+          recta(0, -37.2, 0, -16.4), arco(1.2, -16.4, 1.2, 0, H), recta(1.2, -15.2, 5.2, -15.2)];
+        const total = tramos.reduce((n, t) => n + t.L, 0), alPasillo = tramos.slice(0, 4).reduce((n, t) => n + t.L, 0) + .7, V = 1.9;
+        robots.push(seg => { const d = Math.min(total, Math.max(0, alPasillo + V * (viaje - 12.5))); let r = d, i = 0; while (i < tramos.length - 1 && r > tramos[i].L) { r -= tramos[i].L; i++; }
+          const [x, z, an] = tramos[i].en(r); D.g.position.set(x, F, z); D.g.rotation.y = an; if (d >= total) sentado(D, seg, 2); else trota(D, d / .75 * Math.PI * 2); }); }
       // --- Recepción: uno tras el mostrador y un perro dando vueltas ---
       { const H = humano(4, int, true); H.g.position.set(5.6, F, -9.55); H.g.rotation.y = -.3; robots.push(seg => gesticula(H, seg, 2)); }
       perroPaseante(GRIS, int, [[-7.7, -4.9], [-1.7, -4.9], [-1.7, -2.0], [-7.7, -2.0]], .2, F, 1.5);
@@ -1284,7 +1305,7 @@
         cB.getPoint(enB(Math.min(1, Math.max(0, (tt + j * W * 1.6 / 3) / TT))), pa); pos.addScaledVector(pa, k);
         tB.getPoint(enB(Math.min(1, Math.max(0, (tt + j * W * 3.2 / 3) / TT))), pa); mira.addScaledVector(pa, k); }
       { const tx = sB > CAMBIO ? tClarke : tIA; if (mPant.map !== tx) mPant.map = mPant.emissiveMap = tx; }
-      ovacion = ss((sB * NK - (Ak.length + 16.6)) / 1.1); mueve(seg); robots.forEach(f => f(seg));
+      ovacion = ss((sB * NK - (Ak.length + 16.6)) / 1.1); viaje = Math.max(0, p) * dur; mueve(seg); robots.forEach(f => f(seg));
       const fx = ss(p * dur / 8) * ss((1 - p) * dur / 1.35);   // el acabado de cine se retira al llegar a la pantalla, igual que al salir de ella
       const vivo = ss(p * dur / 4) * ss((1 - p) * dur / 1.35);
       pos.x += Math.sin(t * .00037) * .05 * vivo; pos.y += Math.sin(t * .00029) * .03 * vivo;
