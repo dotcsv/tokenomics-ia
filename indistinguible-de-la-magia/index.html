@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Indistinguible de la magia</title>
+  <!-- three.js (solo lo usa la diapositiva del Polo Digital): se carga del CDN al llegar a ella -->
+  <script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/" } }</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Lexend:wght@700&family=Poppins:wght@300;700&family=Roboto:wght@400;500;700&family=Roboto+Condensed:wght@700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <!-- Sistema (común a todas las presentaciones) -->
+  <link rel="stylesheet" href="../core/css/base.css">
+  <link rel="stylesheet" href="../core/css/ui.css">
+  <link rel="stylesheet" href="../core/css/carlos.css">
+  <!-- Esta presentación -->
+  <link rel="stylesheet" href="css/slides.css">
+</head>
+<body>
+  <div class="stage">
+    <div class="world"></div>
+    <div class="hud">
+      <span class="brand">Indistinguible de la magia</span>
+      <div class="right"><div class="dots"></div><span class="count"></span></div>
+    </div>
+    <div class="progress"><i></i></div>
+  </div>
+  <div class="vignette"></div>
+
+  <script src="../core/js/anim.js"></script>
+  <script src="../core/js/sound.js"></script>
+  <script src="../core/js/voice.js"></script>
+  <script src="../core/js/engine.js"></script>
+  <script src="../core/js/nav.js"></script>
+  <!-- Diapositivas: el orden de carga es el orden de la presentación -->
+  <script src="../core/slides/hola.js"></script>
+  <script src="js/slides/00-clarke.js"></script>
+  <script src="js/slides/01-magia-2022.js"></script>
+  <script src="js/slides/02-youtube.js"></script>
+  <script src="js/slides/03-deepdream.js"></script>
+  <script src="js/slides/03b-gpt-palabras.js"></script>
+  <script src="js/slides/03b-gpt.js"></script>
+  <script src="js/slides/03c-frontiermath.js"></script>
+  <script src="js/slides/04-espaguetis.js"></script>
+  <script src="js/slides/06-runway.js"></script>
+  <script src="js/slides/07-mundos.js"></script>
+  <script src="js/slides/05-polo.js"></script>
+  <script src="js/slides/05b-agentica-anim.js"></script>
+  <script src="../core/slides/fin.js"></script>
+  <!-- En esta charla la voz empieza activada (tecla V para apagarla) -->
+  <script>Deck.start(); Nav.init(); Voice.toggle(true);</script>
+</body>
+</html>

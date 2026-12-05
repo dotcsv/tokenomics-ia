@@ -1,0 +1,337 @@
+/* Indistinguible de la magia: estilos propios de esta presentación (los generales están en ../../core/css/base.css).
+   El tema se ajusta redefiniendo aquí las variables de :root. */
+:root { --spark: #ffc46b; }   /* el acento de la charla: la «chispa» */
+
+/* Las diapositivas a sangre (foto o vídeo a pantalla completa) van sin HUD: añade aquí su id */
+body:has(.slide.active:is([data-slide="clarke"], [data-slide="ar-mesa"], [data-slide="ar-pared"], [data-slide="ventana-3d"], [data-slide="youtube"])) :is(.hud, .progress) { opacity: 0; }
+.hud, .progress { transition: opacity .6s ease; }
+
+/* ---------- 00 · Clarke ---------- */
+.ck-photo { position: absolute; inset: 0; overflow: hidden; transform: none; filter: none; transition: opacity 1.8s ease; }
+.ck-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; filter: grayscale(1) contrast(1.05); transform: scale(1.04); transition: transform 14s ease-out; }
+.ck-photo.on img { transform: scale(1.1); }
+/* Velo: oscurece la izquierda y la base, donde va la cita; se intensifica cuando entra */
+.ck-shade { position: absolute; inset: 0; opacity: .55; transition: opacity 1.4s ease;
+  background: linear-gradient(90deg, rgba(5,6,10,.94) 0%, rgba(5,6,10,.72) 42%, rgba(5,6,10,.15) 75%), linear-gradient(0deg, rgba(5,6,10,.8), transparent 45%); }
+[data-slide="clarke"][data-step="1"] .ck-shade { opacity: 1; }
+.ck-quote { position: absolute; left: 140px; bottom: 150px; width: 1080px; margin: 0; perspective: 1100px; perspective-origin: 820px 20%; }   /* (punto de fuga en el centro de la pantalla) */
+.ck-quote p { margin: 0; font-family: var(--font-display); font-weight: 500; font-size: 92px; line-height: 1.08; letter-spacing: -.03em; text-wrap: balance; transform-style: preserve-3d; }
+/* (el párrafo no hace de fragmento: su desenfoque aplanaría el 3D; lo que se anima son las palabras) */
+.ck-quote p.frag, .ck-quote p.frag.on { opacity: 1; transform: none; filter: none; }
+.ck-w { display: inline-block; opacity: 0; transform: translateZ(820px); filter: blur(22px); transition: opacity .35s ease, transform .5s ease-in, filter .4s ease; }
+.ck-quote p.on .ck-w { opacity: 1; transform: none; filter: none;
+  transition: opacity 1.3s ease var(--t), transform 2.4s cubic-bezier(.16, 1, .3, 1) var(--t), filter 1.9s ease var(--t); }
+.ck-quote em { font-style: normal; color: var(--text); text-shadow: none; transition: color .4s ease, text-shadow .4s ease; }
+.ck-quote p.on em { color: var(--spark); text-shadow: 0 0 70px color-mix(in srgb, var(--spark) 65%, transparent);
+  transition: color 1.6s ease calc(var(--t) + 900ms), text-shadow 2.4s ease calc(var(--t) + 900ms); }
+/* Con la voz (tecla V) cada palabra espera a que el ponente la diga: .said la trae; .done, al decir «magia», trae la firma */
+.ck-quote.voice p.on .ck-w:not(.said) { opacity: 0; transform: translateZ(820px); filter: blur(22px); transition: none; }
+.ck-quote.voice p.on .ck-w.said { transition: opacity 1s ease, transform 1.8s cubic-bezier(.16, 1, .3, 1), filter 1.4s ease; }
+.ck-quote.voice p.on .ck-w:not(.said) em { color: var(--text); text-shadow: none; transition: none; }
+.ck-quote.voice p.on .ck-w.said em { transition: color 1.6s ease .7s, text-shadow 2.4s ease .7s; }
+.ck-quote.voice:not(.done) cite.frag.on { opacity: 0; transition-delay: 0s; }
+.ck-quote.voice.done cite.frag.on { transition-delay: 1.8s; }
+.ck-quote cite { display: block; margin-top: 40px; font-style: normal; font-family: var(--font-mono); font-size: 26px; letter-spacing: .14em; text-transform: uppercase; color: rgba(255,255,255,.7); }
+.ck-credit { position: absolute; right: 40px; bottom: 28px; font-family: var(--font-mono); font-size: 14px; color: rgba(255,255,255,.4); }
+
+/* ---------- 01 · Momentos mágicos de 2022 (vídeos a sangre) ---------- */
+.mg-full, .mg-yt { position: absolute; inset: 0; background: #000; overflow: hidden; }
+/* Entre estos tres el cambio es ágil: fundido corto, sin zoom ni desenfoque, y el vídeo ya está ahí al entrar */
+.slide:is([data-slide="ar-mesa"], [data-slide="ar-pared"], [data-slide="ventana-3d"], [data-slide="youtube"]) { transform: none; filter: none; transition: opacity .3s ease, visibility 0s linear .3s; }
+.slide.active:is([data-slide="ar-mesa"], [data-slide="ar-pared"], [data-slide="ventana-3d"], [data-slide="youtube"]) { transition: opacity .3s ease, visibility 0s; }
+.mg-full video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.mg-fit video { object-fit: contain; }   /* clips que no son 16:9: enteros sobre negro */
+/* El vídeo de la ventana 3D es 4:3: ocupa todo el alto, centrado sobre negro */
+.mg-yt img, .mg-yt-slot { position: absolute; top: 0; left: 240px; width: 1440px; height: 1080px; }
+.mg-yt img { object-fit: cover; opacity: .6; }
+.mg-yt-slot iframe { width: 100%; height: 100%; border: 0; display: block; }
+
+/* ---------- 02 · YouTube: la página real, con el reproductor convertido en diorama ---------- */
+/* Medidas de la página de YouTube a 1536 px de ancho (tema oscuro), ampliadas ×1,25 hasta los 1920 de la diapositiva */
+.yt { position: absolute; inset: 0; background: #0f0f0f; overflow: hidden; }
+.yt-page { position: absolute; left: 0; top: 0; width: 1536px; height: 864px; transform: scale(1.25); transform-origin: 0 0;
+  color: #f1f1f1; font-family: 'Roboto', 'Inter', Arial, sans-serif; font-size: 14px; line-height: 20px; letter-spacing: 0; }
+.yt-page svg { width: 24px; height: 24px; flex: none; }
+.yt-page p, .yt-page h1, .yt-page h4 { margin: 0; font-family: inherit; letter-spacing: 0; color: inherit; }
+.yt-sp { flex: 1; }
+
+.yt-top { position: absolute; left: 0; right: 0; top: 0; height: 56px; display: flex; align-items: center; padding: 0 24px 0 16px; }
+.yt-ib { position: relative; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; }
+.yt-round { background: #272727; margin-left: 12px; }
+.yt-logo { display: flex; align-items: center; margin-left: 16px; }
+.yt-logo svg { width: 29px; height: 20px; }
+.yt-logo b { margin-left: 3px; font-family: 'Roboto Condensed', 'Roboto', sans-serif; font-weight: 700; font-size: 21px; letter-spacing: -1.1px; transform: scaleY(1.08); }
+.yt-logo sup { align-self: flex-start; margin: -2px 0 0 4px; font-size: 10px; color: #aaa; }
+.yt-search { position: absolute; left: 468px; top: 8px; display: flex; width: 600px; height: 40px; border: 1px solid #303030; border-radius: 40px; overflow: hidden; background: #121212; }
+.yt-search span { flex: 1; padding: 0 20px; font-size: 16px; line-height: 38px; }
+.yt-search em { display: grid; place-items: center; width: 64px; background: #222; border-left: 1px solid #303030; }
+.yt-top > .yt-round { position: absolute; left: 1068px; top: 8px; }
+.yt-crear { display: flex; align-items: center; gap: 6px; height: 36px; padding: 0 16px 0 10px; border-radius: 18px; background: #272727; font-weight: 500; }
+.yt-bell { margin: 0 8px; }
+.yt-bell u { position: absolute; right: 2px; top: 3px; padding: 0 4px; border-radius: 9px; border: 2px solid #0f0f0f; background: #c00; font-size: 11px; line-height: 14px; text-decoration: none; }
+.yt-av { width: 32px; height: 32px; border-radius: 50%; margin-left: 6px; }
+
+.yt-main { position: absolute; left: 24px; top: 80px; width: 1062px; }
+/* El reproductor: la ventana. Un bisel interior oscuro le da grosor de caja */
+.yt-player { position: relative; width: 1062px; height: 597px; border-radius: 12px; overflow: hidden; background: #000; }
+.yt-poster, .yt-gl { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+.yt-gl { opacity: 0; transition: opacity .4s ease; }
+/* Pasos: −1 = fotograma del vídeo antiguo · 0 = se apaga como una tele y el reproductor (a pantalla completa) construye el
+   túnel de la demo · 1 = la cámara retrocede: la página entera se aleja hasta su tamaño, se traza en alambre verde y después
+   aparece la interfaz de verdad · 2 = dentro aparece el estudio */
+.yt { background: #000; transition: background-color 1.4s ease .8s; }
+.yt-gl { z-index: 3; pointer-events: none; }
+.yt-ctl { z-index: 4; }
+.yt-gl2 { z-index: 5; }
+.yt-page { transform: scale(1.8084) translate(-24px, -80px); transition: transform 1.9s cubic-bezier(.7, 0, .12, 1); }
+.yt-player { border-radius: 0; transition: border-radius 1.2s ease 1s; }
+.yt-player::after, .yt-ctl, .yt-poster { opacity: 0; transition: opacity .6s ease; }
+:is(.yt-top, .yt-title, .yt-owner, .yt-desc, .yt-chips, .yt-card) { opacity: 0; transition: opacity .7s ease; }
+.yt-wire { position: absolute; z-index: 3; left: 0; top: 0; width: 1536px; height: 864px; overflow: visible; pointer-events: none; }
+.yt-page svg.yt-wire { width: 1536px; height: 864px; }
+.yt-wire rect { fill: none; stroke: #3dff78; stroke-width: 1.2; stroke-dasharray: 1; stroke-dashoffset: 1; filter: drop-shadow(0 0 3px rgba(61, 255, 120, .8));
+  transition: stroke-dashoffset 1s cubic-bezier(.6, 0, .2, 1); }
+.yt-old { position: absolute; z-index: 6; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; pointer-events: none; }
+[data-slide="youtube"][data-step="-1"] .yt-old { opacity: 1; }
+.yt-old.crt { animation: yt-crt .62s cubic-bezier(.5, 0, .8, .5) forwards; }
+@keyframes yt-crt {
+  0% { opacity: 1; transform: none; filter: brightness(1); }
+  45% { opacity: 1; transform: scale(1, .006); filter: brightness(9) saturate(0); }
+  80% { opacity: 1; transform: scale(.02, .004); filter: brightness(14) saturate(0); }
+  100% { opacity: 0; transform: scale(0, 0); filter: brightness(14) saturate(0); }
+}
+[data-slide="youtube"].yt-in {
+  .yt { background: #0f0f0f; }
+  .yt-page { transform: scale(1.25); }
+  .yt-player { border-radius: 12px; }
+  .yt-player::after, .yt-ctl { opacity: 1; transition-delay: 1.9s; }
+  .yt-wire { opacity: 0; transition: opacity .8s ease 2.1s; }
+  .yt-wire rect { stroke-dashoffset: 0; transition-delay: calc(.35s + var(--d, 0s)); }
+  :is(.yt-top, .yt-title, .yt-owner, .yt-desc, .yt-chips, .yt-card) { opacity: 1; transition-delay: calc(1.75s + var(--k, 0) * 50ms); }
+  .yt-title { --k: 1; } .yt-owner { --k: 2; } .yt-desc { --k: 3; } .yt-chips { --k: 1; }
+  .yt-card:nth-child(n) { --k: 2; } .yt-card:nth-child(n+3) { --k: 3; } .yt-card:nth-child(n+4) { --k: 4; } .yt-card:nth-child(n+5) { --k: 5; }
+  .yt-card:nth-child(n+6) { --k: 6; } .yt-card:nth-child(n+7) { --k: 7; } .yt-card:nth-child(n+8) { --k: 8; } .yt-card:nth-child(n+9) { --k: 9; }
+}
+[data-slide="youtube"].yt-est .yt-poster { opacity: 1; }
+.yt-gl.on { opacity: 1; }
+.yt-player::after { content: ''; position: absolute; inset: 0; border-radius: 12px; pointer-events: none;
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.06), inset 0 14px 34px -10px rgba(0,0,0,.75), inset 14px 0 34px -14px rgba(0,0,0,.6), inset -14px 0 34px -14px rgba(0,0,0,.6); }
+.yt-ctl { position: absolute; z-index: 4; left: 0; right: 0; bottom: 0; padding: 40px 12px 0; background: linear-gradient(0deg, rgba(0,0,0,.7), transparent); }
+.yt-bar { height: 3px; background: rgba(255,255,255,.3); }
+.yt-bar i { position: relative; display: block; width: .9%; height: 100%; background: #f03; }
+.yt-bar i::after { content: ''; position: absolute; right: -6px; top: -5px; width: 13px; height: 13px; border-radius: 50%; background: #f03; }
+.yt-btns { display: flex; align-items: center; gap: 18px; height: 48px; padding: 0 10px; color: #fff; }
+.yt-btns svg { width: 26px; height: 26px; }
+.yt-time { font-size: 13px; font-weight: 500; }
+
+.yt-title { margin-top: 12px !important; font-size: 20px; line-height: 28px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.yt-owner { display: flex; align-items: center; gap: 8px; margin-top: 12px; height: 40px; }
+.yt-owner > img { width: 40px; height: 40px; border-radius: 50%; margin-right: 4px; }
+.yt-ch { display: flex; flex-direction: column; margin-right: 16px; }
+.yt-ch b { display: flex; align-items: center; gap: 5px; font-size: 16px; line-height: 22px; font-weight: 500; }
+.yt-ch span { font-size: 12px; line-height: 18px; color: #aaa; }
+.yt-page .yt-ok svg { width: 14px; height: 14px; color: #aaa; }
+.yt-ok { display: inline-flex; }
+.yt-sub { height: 36px; padding: 0 16px; border-radius: 18px; background: #f1f1f1; color: #0f0f0f; font-weight: 500; line-height: 36px; }
+.yt-pill, .yt-seg > span { display: flex; align-items: center; gap: 6px; height: 36px; padding: 0 16px 0 12px; border-radius: 18px; background: #272727; font-weight: 500; }
+.yt-seg { display: flex; }
+.yt-seg > span:first-child { border-radius: 18px 0 0 18px; padding-right: 14px; }
+.yt-seg > span:last-child { border-radius: 0 18px 18px 0; padding: 0 14px 0 12px; border-left: 1px solid #4a4a4a; }
+.yt-only { padding: 0 6px; }
+.yt-desc { margin-top: 12px; padding: 12px; border-radius: 12px; background: #272727; }
+.yt-desc b { font-weight: 500; }
+
+.yt-side { position: absolute; left: 1110px; top: 80px; width: 402px; }
+.yt-chips { display: flex; gap: 12px; height: 32px; margin-bottom: 16px; overflow: hidden; white-space: nowrap; }
+.yt-chips span { padding: 0 12px; border-radius: 8px; background: #272727; font-weight: 500; line-height: 32px; }
+.yt-chips .on { background: #f1f1f1; color: #0f0f0f; }
+.yt-card { display: flex; gap: 8px; margin-bottom: 8px; }
+.yt-th { position: relative; flex: none; width: 168px; height: 94px; border-radius: 8px; overflow: hidden; background: #222; }
+.yt-th img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.yt-th em { position: absolute; right: 4px; bottom: 4px; padding: 1px 4px; border-radius: 4px; background: rgba(0,0,0,.8); font-style: normal; font-size: 12px; line-height: 16px; font-weight: 500; color: #fff; }
+.yt-card h4 { margin-bottom: 4px; font-size: 14px; line-height: 20px; font-weight: 500; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+.yt-card p { display: flex; align-items: center; gap: 4px; font-size: 12px; line-height: 18px; color: #aaa; }
+.yt-page .yt-card .yt-ok svg { width: 12px; height: 12px; }
+
+/* ---------- 03 · Deep Dream ---------- */
+body:has(.slide.active:is([data-slide="deepdream"], [data-slide="deepdream-google"])) :is(.hud, .progress) { opacity: 0; }
+/* Las etapas se apilan a sangre; cada una entra con un fundido largo y un leve acercamiento, como si el patrón brotase */
+.dd-view { position: absolute; inset: 0; transform-origin: 0 0; transition: transform 2.2s cubic-bezier(.65,0,.25,1); will-change: transform; }
+.dd-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.dd-img.frag { transform: scale(1.06); filter: none; transition: opacity 2.6s ease-in-out, transform 9s ease-out; }
+.dd-img.frag.on { transform: scale(1); }
+.dd-shade { position: absolute; inset: 0; background: linear-gradient(0deg, rgba(5,6,10,.7), transparent 30%); pointer-events: none; }
+.dd-label { position: absolute; left: 80px; bottom: 64px; display: flex; align-items: baseline; gap: 22px; color: #fff; text-shadow: 0 2px 18px rgba(0,0,0,.6); }
+.dd-label b { font-family: var(--font-display); font-weight: 600; font-size: 64px; letter-spacing: -.03em; }
+.dd-label span { font-family: var(--font-mono); font-size: 24px; letter-spacing: .12em; text-transform: uppercase; opacity: .75; }
+.dd-count { position: relative; margin-left: 26px; width: 420px; height: 34px; }
+.dd-count i { position: absolute; left: 0; bottom: 0; font-style: normal; font-family: var(--font-mono); font-size: 26px; color: var(--spark); white-space: nowrap; }
+.dd-count i.frag { transform: translateY(10px); filter: none; transition: opacity .6s ease, transform .6s ease; }
+.dd-count i.frag.on { transform: none; }
+.dd-credit { position: absolute; right: 40px; bottom: 28px; font-family: var(--font-mono); font-size: 14px; color: rgba(255,255,255,.55); }
+
+/* El vídeo de la demo sigue visible (y en marcha) encima de la diapositiva de YouTube mientras se aleja por el túnel */
+.slide.yt-carry { opacity: 1 !important; visibility: visible !important; z-index: 5; transition: none !important; pointer-events: none; }
+.yt-carry .mg-yt { background: transparent; overflow: visible; }
+.yt-carry .mg-yt img { opacity: 0; }
+
+/* ---------- 03b · De GPT 2 a GPT 4 (medidas de «Ponencia Mayo 2026», pasadas de 9144000 EMU a 1920 px) ---------- */
+/* Los colores de acento son propiedades registradas para que viren de rojo a azul en vez de saltar */
+@property --gp-fuerte { syntax: '<color>'; inherits: true; initial-value: #cc0000; }
+@property --gp-suave { syntax: '<color>'; inherits: true; initial-value: #ea9999; }
+@property --gp-halo { syntax: '<color>'; inherits: true; initial-value: #e06666; }
+.gp { position: absolute; inset: 0; background: #fff; overflow: hidden; color: #000;
+  --gp-fuerte: #cc0000; --gp-suave: #ea9999; --gp-halo: #e06666;
+  transition: --gp-fuerte 1.6s ease-in-out, --gp-suave 1.6s ease-in-out, --gp-halo 1.6s ease-in-out; }
+.gp:not([data-step="0"]) { --gp-fuerte: #3c78d8; --gp-suave: #9fc5e8; --gp-halo: #6d9eeb; }
+.gp > * { position: absolute; }
+.gp-halo { left: -547px; top: -928px; width: 1165px; height: 1152px; border-radius: 50%;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--gp-halo) 55%, transparent) 60%, transparent 100%); }
+.gp-titulo { left: 62px; top: 38px; width: 544px; text-align: center; }
+.gp-titulo b { display: block; font-family: 'Lexend', sans-serif; font-weight: 700; font-size: 150px; line-height: 1; margin-top: 30px; white-space: nowrap; color: var(--gp-fuerte); }
+.gp-titulo b span { color: var(--gp-suave); }
+/* El número es un contador de rodillo: una columna 2 · 3 · 4 que sube dentro de una ventana de una línea */
+.gp-titulo u { display: inline-block; height: 1em; overflow: hidden; vertical-align: top; text-decoration: none; }
+.gp-titulo s { display: block; text-decoration: none; transition: transform 1.5s cubic-bezier(.6,0,.2,1); }
+.gp:not([data-step="0"]) .gp-titulo s { transform: translateY(-2em); }
+.gp-titulo p { margin: 46px 0 0; font-family: Arial, Helvetica, sans-serif; font-size: 52px; line-height: 1; white-space: nowrap; font-variant-numeric: tabular-nums; }
+/* El brote crece hasta hacerse árbol: los dos escalan desde el suelo */
+.gp-planta { transition: opacity 1.1s ease, transform 1.8s cubic-bezier(.2,.75,.2,1); }
+.gp-brote { left: 99px; top: 577px; width: 477px; height: 477px; transform-origin: 50% 88%; }
+.gp-arbol { left: 14px; top: 290px; width: 722.5px; height: 789px; transform-origin: 50% 94%; transform: scale(.45); opacity: 0; }
+.gp:not([data-step="0"]) .gp-brote { transform: scale(1.5); opacity: 0; }
+.gp:not([data-step="0"]) .gp-arbol { transform: none; opacity: 1; }
+/* Las capturas, con una caja por palabra encima */
+.gp-chat { opacity: 0; transition: opacity .9s ease; }
+.gp-chat img { display: block; width: 100%; height: 100%; }
+.gp-chat-gpt2 { left: 676.6px; top: 0; width: 1243.4px; height: 1080px; box-shadow: -4px 1px 60px rgba(0,0,0,.5); }
+.gp-chat-gpt4a { left: 671.3px; top: 0; width: 1248.7px; height: 1080px; box-shadow: -4px 1px 60px rgba(0,0,0,.5); }
+.gp-chat-gpt4b { left: 697.3px; top: 20.3px; width: 1204.4px; height: 1028.2px; }
+.gp[data-step="0"] .gp-chat-gpt2, .gp[data-step="1"] .gp-chat-gpt4a, .gp[data-step="2"] .gp-chat-gpt4b { opacity: 1; }
+.gp.gp-vacio .gp-chat { opacity: 0; }   /* antes de entrar: todavía sin respuesta */
+/* Con «lighten» cada caja deja el color más claro de los dos: del color del fondo tapa la palabra; del de acento, la tiñe;
+   en negro, la deja como es. Así el texto aparece palabra a palabra en el color de la página y se asienta en el suyo. */
+.gp-chat i { position: absolute; background: var(--fondo); mix-blend-mode: lighten; }
+.gp-chat.escribe i { animation: gp-palabra .9s linear both; animation-delay: calc(var(--ini, 1s) + var(--t)); }
+.gp-chat.escrito i { background: #000; }
+.gp-chat-gpt4a { --ini: 1.7s; }   /* espera a que termine el contador */
+@keyframes gp-palabra {
+  0% { background: var(--fondo); }
+  1%, 30% { background: var(--gp-fuerte); }
+  100% { background: #000; }
+}
+/* Fondo blanco: sin HUD ni el viñeteado del tema, que lo ensucia */
+body:has(.slide.active:is([data-slide="gpt"], [data-slide="frontiermath"])) :is(.hud, .progress, .vignette) { opacity: 0; }
+.vignette { transition: opacity .6s ease; }
+
+/* ---------- 03c · FrontierMath ---------- */
+.fm { position: absolute; inset: 0; background: #0d1c38; overflow: hidden; }
+/* El despegue: la gráfica y los rótulos de los hitos viven en un «mundo» que la cámara desplaza; el cielo es un lienzo fijo */
+.fm-escena, .fm-mundo, .fm-cielo { position: absolute; inset: 0; }
+.fm-mundo { will-change: transform; }
+.fm-cielo { width: 100%; height: 100%; pointer-events: none; }
+.fm-hitos { pointer-events: none; }
+.fm-hito { position: absolute; left: 0; width: 1920px; height: 0; color: #eef1f7; }
+.fm-hito > div { position: absolute; top: 0; transform: translateY(-50%); opacity: 0; transition: opacity 1.4s ease .3s, filter 1.4s ease .3s; filter: blur(10px); }
+.fm-hito.on > div { opacity: 1; filter: none; }
+.fm-txt { width: 720px; }
+.fm-img { width: 700px; height: 440px; }
+.fm-izq .fm-txt { left: 150px; text-align: right; } .fm-izq .fm-img { left: 1070px; }
+.fm-der .fm-txt { left: 1050px; } .fm-der .fm-img { left: 150px; }
+.fm-txt small { display: block; font-family: var(--font-mono); font-size: 22px; letter-spacing: .16em; text-transform: uppercase; color: #2fe0c8; }
+.fm-txt h2 { margin: 18px 0 0; font-family: var(--font-display); font-weight: 600; font-size: 92px; line-height: 1; letter-spacing: -.03em; text-shadow: 0 0 60px rgba(47,224,200,.35); }
+.fm-txt p { margin: 26px 0 0; font-size: 32px; line-height: 1.3; color: #b9c3d6; }
+.fm-txt code { display: block; margin-top: 30px; font-family: 'Times New Roman', Times, serif; font-style: italic; font-size: 36px; color: #9ff5e6; white-space: nowrap; }
+.fm-txt code sub, .fm-txt code sup { font-size: .6em; }
+.fm-img canvas, .fm-img svg { display: block; width: 100%; height: 100%; border-radius: 18px; border: 1px solid rgba(47,224,200,.28); background: rgba(8,14,24,.55); box-shadow: 0 0 80px rgba(47,224,200,.12); }
+.fm-img .fm-pila { border: 0; background: none; box-shadow: none; }
+/* Riemann: la banda crítica, la recta Re(s) = ½ y los primeros ceros sobre ella */
+.fm-zeta .z-banda { fill: rgba(47,224,200,.07); }
+.fm-zeta .z-eje { fill: none; stroke: rgba(255,255,255,.28); stroke-width: 2; }
+.fm-zeta .z-critica { fill: none; stroke: #2fe0c8; stroke-width: 3; filter: drop-shadow(0 0 8px #2fe0c8); }
+.fm-zeta text { fill: #9aa6ba !important; font-family: var(--font-mono); font-size: 20px; }
+.fm-zeta circle { fill: #fff; filter: drop-shadow(0 0 7px #2fe0c8); transform-box: fill-box; transform-origin: center; transform: scale(0); transition: transform .8s cubic-bezier(.16,1,.3,1); }
+.fm-hito.on .fm-zeta circle { transform: none; transition-delay: calc(1.6s + var(--i) * .22s); }
+.fm svg { display: block; width: 100%; height: 100%; font-family: 'Inter', system-ui, sans-serif; }
+.fm text { fill: #22313a; }
+.fm-h { font-size: 43px; font-weight: 500; letter-spacing: -.012em; }
+.fm-sub { font-size: 26px; font-weight: 500; }
+.fm-eje { font-size: 23px; fill: #5d6b70 !important; }
+.fm text.fm-gris, .fm-pie { fill: #8a979b !important; }
+.fm-pie { font-size: 27px; }
+.fm-reja { fill: none; stroke: #e3eae9; stroke-width: 2; }
+.fm-base { fill: none; stroke: #c9d2d2; stroke-width: 2; }
+.fm-logo path { fill: none; stroke: #8a979b; stroke-width: 6; }
+.fm-logo text { font-size: 30px; font-weight: 600; letter-spacing: .01em; fill: #8a979b !important; }
+/* La línea, aparte del fondo: se dibuja acortando su trazo discontinuo (lo mueve el JS) */
+.fm-linea { fill: none; stroke: #00a5a6; stroke-width: 3.5; stroke-linejoin: miter; stroke-linecap: butt; }
+.fm-luz { opacity: 0; transition: opacity .8s ease; }
+/* Cada modelo aparece cuando la línea llega: el punto crece, una onda se abre y el nombre sube un poco */
+.fm-punto { fill: #00a5a6; stroke: #fff; stroke-width: 2.5; transform-box: fill-box; transform-origin: center; transform: scale(0); transition: transform .9s cubic-bezier(.16,1,.3,1); }
+.fm-onda { fill: none; stroke: #00a5a6; stroke-width: 2; opacity: 0; transform-box: fill-box; transform-origin: center; }
+.fm-modelo text { font-size: 24px; font-weight: 500; fill: #00a5a6 !important; opacity: 0; transform: translateY(10px); transition: opacity 1.2s ease .15s, transform 1.4s cubic-bezier(.16,1,.3,1) .15s; }
+.fm-modelo.on .fm-punto { transform: none; }
+.fm-modelo.on text { opacity: 1; transform: none; }
+.fm-modelo.on .fm-onda { animation: fm-onda 1.8s cubic-bezier(.2,.6,.3,1) both; }
+@keyframes fm-onda { from { opacity: .7; transform: scale(.3); } to { opacity: 0; transform: scale(2.6); } }
+
+/* ---------- 05 · La ventana y el Polo Digital (three.js) ---------- */
+body:has(.slide.active[data-slide="polo"]) :is(.hud, .progress, .vignette) { opacity: 0; }
+.slide[data-slide="polo"] { padding: 0; transform: none; filter: none; transition: opacity .5s ease, visibility 0s linear .5s; }
+.slide.active[data-slide="polo"] { transition: opacity .5s ease, visibility 0s; }
+.pd { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 45%, #2a231c, #060504 70%); overflow: hidden; }
+.pd-gl { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.pd-plana { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.pd-gl { opacity: 0; } .pd-gl.lista { opacity: 1; }
+
+/* ---------- Falda con título (06 Runway, 07 Genie 3): como en «Ponencia Noviembre 2026», con sus medidas ---------- */
+/* Degradado de transparente al verde casi negro del tema de Google Slides, sobre el tercio inferior, y el título encima */
+.fd-falda { position: absolute; left: 0; right: 0; top: 724px; bottom: 0; background: linear-gradient(to bottom, rgba(1, 21, 26, 0), rgba(1, 21, 26, .96) 78%); opacity: 0; transition: opacity .5s ease; pointer-events: none; }
+.fd-titulo { position: absolute; left: 50px; top: 1003px; margin: 0; transform: translateY(calc(-50% + 14px)); font-family: 'Poppins', var(--font-body, sans-serif); font-weight: 300; font-size: 72px; line-height: 1; color: #fff; white-space: nowrap; opacity: 0; transition: opacity .5s ease, transform .5s ease; pointer-events: none; }
+.fd-titulo b { font-weight: 700; }
+.fd-titulo span { font-size: 65.6px; }
+.slide.active .fd-falda { opacity: 1; transition: opacity 1.2s ease .3s; }
+.slide.active .fd-titulo { opacity: 1; transform: translateY(-50%); transition: opacity 1.1s ease .6s, transform 1.3s cubic-bezier(.16, 1, .3, 1) .6s; }
+/* El pie del tema (nombre y contador) caía encima del título */
+body:has(.slide.active .fd-titulo) :is(.hud, .progress) { opacity: 0; }
+/* El scrabble es cuadrado y su atril de fichas queda abajo: el vídeo se encoge para caber sobre el título y la falda empieza más abajo */
+[data-slide="runway-scrabble"] .mg-full video { height: 925px; }
+[data-slide="runway-scrabble"] .fd-falda { top: 900px; }
+
+/* ---------- 07 · Genie 3, diapositiva inicial: mosaico de fondo y el vídeo de la escultura (medidas de Google Slides) ---------- */
+.ge { position: absolute; inset: 0; background: #000; overflow: hidden; }
+.ge-fondo { position: absolute; left: 518px; top: 0; width: 1404px; height: 1080px; object-fit: cover; }
+.ge-fundido { position: absolute; left: 511px; top: 0; width: 808px; height: 1080px; background: linear-gradient(to right, #000, rgba(0, 0, 0, 0)); }
+.ge-video { position: absolute; left: 31px; top: 32px; width: 1235px; height: 692px; object-fit: cover; display: block; }
+
+/* ---------- 05b · IA agéntica animada: réplica en SVG sobre el lienzo de 05-polo.js ---------- */
+.ia { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.ia.ia-fuera { opacity: 0; pointer-events: none; transition: opacity .35s ease; }
+.ia text { font-family: 'Space Grotesk', sans-serif; }
+.ia .ia-mono { font: 500 24px 'JetBrains Mono', monospace; }
+.ia-letra { font-weight: 700; font-size: 150px; fill: #eef1f7; }
+.ia-sub { font-weight: 500; font-size: 40px; fill: #7d8699; }
+.ia-nombre { font-weight: 700; font-size: 52px; fill: #eef1f7; }
+.ia-desc { font-weight: 500; font-size: 27px; fill: #9aa3b2; }
+.ia-flecha { fill: none; stroke: #5a6272; stroke-width: 3; stroke-dasharray: 1; }
+.ia-traza { stroke-dasharray: 1; }
+.ia-luz { fill: none; stroke: var(--c); stroke-width: 3; opacity: 0; filter: drop-shadow(0 0 16px var(--c)); }
+.ia-punto { opacity: 0; }
+.ia-barra { transform-box: fill-box; transform-origin: left center; }
+/* La entrada: animaciones (y no transiciones) para que también se vea al llegar con un salto */
+.ia-entra .ia-halo { animation: ia-aparece 1.8s ease var(--ini) both; }
+.ia-entra .ia-sube { animation: ia-sube 1s cubic-bezier(.16, 1, .3, 1) var(--ini) both; }
+.ia-entra .ia-letra { animation: ia-letra 1s cubic-bezier(.16, 1, .3, 1) var(--ini) both; }
+.ia-entra .ia-caja { animation: ia-caja .9s cubic-bezier(.16, 1, .3, 1) var(--ini) both; }
+.ia-entra .ia-barra { animation: ia-barra .8s cubic-bezier(.16, 1, .3, 1) calc(var(--ini) + .12s) both; }
+.ia-entra .ia-flecha { animation: ia-traza .45s ease-out var(--ini) both; }
+.ia-entra .ia-traza { animation: ia-traza 1.25s cubic-bezier(.5, 0, .2, 1) var(--ini) both; }
+.ia-entra .ia-punta { animation: ia-aparece .35s ease var(--ini) both; }
+.ia-ya * { animation-duration: .01s !important; animation-delay: 0s !important; }
+@keyframes ia-aparece { from { opacity: 0; } }
+@keyframes ia-sube { from { opacity: 0; transform: translateY(18px); } }
+@keyframes ia-letra { from { transform: translateY(175px); } }
+@keyframes ia-caja { from { opacity: 0; transform: translateY(40px); } }
+@keyframes ia-barra { from { transform: scaleX(0); } }
+@keyframes ia-traza { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }

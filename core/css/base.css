@@ -1,0 +1,232 @@
+/* Base del sistema de diapositivas: lienzo, transiciones, fragmentos, tipografía, gráficas, HUD y componentes generales.
+   Cada presentación carga después su propio css/slides.css, donde puede redefinir las variables de :root (colores, fuentes). */
+:root {
+  --bg: #07080c;
+  --text: #eef1f7;
+  --muted: #7d8699;
+  --grid: rgba(255, 255, 255, 0.07);
+  --c1: #8b7bff; /* violeta  · Equipo / supply */
+  --c2: #2fe0c0; /* turquesa · Comunidad */
+  --c3: #ffb648; /* ámbar    · Tesorería / cap */
+  --c4: #ff5f8f; /* rosa     · Inversores */
+  --c5: #4aa8ff; /* azul     · Ecosistema */
+  --font-display: 'Space Grotesk', system-ui, sans-serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --s: 1;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+}
+
+body {
+  background:
+    radial-gradient(1200px 700px at 85% -10%, rgba(139, 123, 255, 0.16), transparent 60%),
+    radial-gradient(900px 600px at -10% 110%, rgba(47, 224, 192, 0.10), transparent 60%),
+    var(--bg);
+}
+
+/* Lienzo fijo 1920×1080 escalado al tamaño de la ventana */
+.stage {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 1920px;
+  height: 1080px;
+  transform: translate(-50%, -50%) scale(var(--s));
+}
+.stage::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 80px 80px;
+  mask-image: radial-gradient(ellipse at center, rgba(0,0,0,.5), transparent 75%);
+  pointer-events: none;
+}
+
+.world { position: absolute; inset: 0; }
+.vignette {
+  position: fixed; inset: 0; pointer-events: none; z-index: 19;
+  background: radial-gradient(ellipse at center, transparent 55%, rgba(0, 0, 0, .45) 100%);
+}
+
+/* ---------- Diapositivas: transición en profundidad (sutil) ---------- */
+.slide {
+  position: absolute;
+  inset: 0;
+  padding: 100px 140px 120px;
+  display: flex;
+  flex-direction: column;
+  opacity: 0;
+  transform: scale(0.96);
+  filter: blur(6px);
+  /* Fuera de escena no se pinta nada: se oculta del todo cuando acaba la transición de salida */
+  visibility: hidden;
+  transition:
+    opacity 0.8s ease,
+    transform 1.2s cubic-bezier(0.16, 1, 0.3, 1),
+    filter 0.9s ease,
+    visibility 0s linear 1.2s;
+  pointer-events: none;
+}
+.slide.past { transform: scale(1.03); }
+.slide.active {
+  opacity: 1; transform: none; filter: none; pointer-events: auto; visibility: visible;
+  transition: opacity 0.8s ease, transform 1.2s cubic-bezier(0.16, 1, 0.3, 1), filter 0.9s ease, visibility 0s;
+}
+.slide.instant * { transition: none !important; }
+
+/* ---------- Fragmentos (aparecen según el paso) ---------- */
+.frag {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.7s ease, transform 1s cubic-bezier(0.16, 1, 0.3, 1), filter 0.9s ease;
+}
+div.frag, p.frag, span.frag { filter: blur(8px); }
+.frag.on {
+  opacity: 1;
+  transform: none;
+  filter: none;
+  transition-delay: var(--d, 0ms);
+}
+svg .frag { transform: translateY(12px); transform-box: fill-box; }
+svg .frag.on { transform: none; }
+
+/* Líneas que se trazan de izquierda a derecha */
+svg .draw-x {
+  transform: scaleX(0); transform-origin: 0 0; transform-box: fill-box;
+  transition: transform 1.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+svg .on .draw-x { transform: none; transition-delay: calc(var(--d, 0ms) + var(--i, 0) * 70ms); }
+
+/* Anillo orbital que gira sin parar */
+svg .spin { transform-box: fill-box; transform-origin: center; animation: spin 80s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* Texto partido en letras */
+[data-split].frag { opacity: 1; transform: none; filter: none; }
+[data-split] .w { display: inline-block; overflow: hidden; vertical-align: top; padding: 0.14em 0.02em 0.12em; margin: -0.14em -0.02em -0.12em; }
+[data-split] .ch {
+  display: inline-block;
+  transform: translateY(115%) rotate(8deg);
+  opacity: 0;
+  filter: blur(8px);
+  transition: transform 1.1s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.5s ease, filter 0.8s ease;
+}
+[data-split].on .ch {
+  transform: none; opacity: 1; filter: none;
+  transition-delay: calc(var(--d, 0ms) + var(--i) * 26ms);
+}
+
+/* ---------- Tipografía ---------- */
+/* Las diapositivas van sin título ni subtítulo: de la cabecera solo se ve el rótulo verde, arriba a la izquierda y
+   fuera del flujo, así que el contenido se centra en el alto de la diapositiva. */
+.head { display: flex; justify-content: space-between; align-items: flex-end; gap: 40px; position: absolute; left: 140px; top: 100px; }
+.head h1, .head .sub { display: none; }
+.head > :first-child { flex: none; }
+.head h1 { white-space: nowrap; }
+.kicker {
+  font-family: var(--font-mono);
+  font-size: 22px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--c2);
+  margin-bottom: 18px;
+}
+h1 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 76px;
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+  margin: 0;
+}
+.sub {
+  font-size: 28px;
+  color: var(--muted);
+  margin: 18px 0 0;
+  --d: 120ms;
+}
+
+/* ---------- Gráficas ---------- */
+.chart { flex: 1; min-height: 0; width: 100%; margin-top: 50px; overflow: visible; }
+.chart text { font-family: var(--font-mono); font-size: 22px; fill: var(--muted); }
+.chart .gridline { stroke: var(--grid); stroke-width: 1.5; }
+.chart .baseline { stroke: rgba(255,255,255,.25); stroke-width: 2; }
+.chart .label-strong { font-family: var(--font-display); font-weight: 600; fill: var(--text); }
+
+/* ---------- Leyendas ---------- */
+.split { margin-top: 50px; flex: 1; display: grid; grid-template-columns: 860px 1fr; align-items: center; gap: 60px; min-height: 0; }
+.split .chart { height: 100%; margin: 0; }
+.legend { display: flex; flex-direction: column; gap: 16px; }
+.legend .row {
+  display: grid;
+  grid-template-columns: 18px 1fr auto;
+  align-items: center;
+  gap: 26px;
+  padding: 22px 28px;
+  border-radius: 14px;
+  background: rgba(255,255,255,.035);
+  border: 1px solid rgba(255,255,255,.06);
+}
+.legend .row > * { transition: opacity .6s ease; }
+.legend .sw { width: 18px; height: 18px; border-radius: 5px; background: var(--c); box-shadow: 0 0 18px var(--c); }
+.legend b { font-family: var(--font-display); font-weight: 600; font-size: 36px; display: block; }
+.legend small { font-size: 24px; color: var(--muted); }
+.legend .pct { font-family: var(--font-mono); font-size: 42px; color: var(--c); }
+.legend .row.insider { transition: border-color .6s, background .6s, opacity .6s, transform .8s cubic-bezier(0.2,0.7,0.1,1); }
+
+.chips { display: flex; gap: 12px; flex-wrap: wrap; justify-content: flex-end; max-width: 720px; }
+.chip {
+  display: inline-flex; align-items: center; gap: 10px;
+  font-size: 20px; padding: 10px 16px; border-radius: 999px;
+  background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.08);
+}
+.chip i { width: 12px; height: 12px; border-radius: 50%; background: var(--c); }
+
+/* ---------- HUD ---------- */
+.hud {
+  position: absolute;
+  left: 140px; right: 140px; bottom: 44px;
+  display: flex; align-items: center; justify-content: space-between;
+  font-family: var(--font-mono); font-size: 18px; color: var(--muted);
+  z-index: 10;
+}
+.hud .brand { letter-spacing: .18em; text-transform: uppercase; }
+.hud .right { display: flex; align-items: center; gap: 24px; }
+.hud .dots { display: flex; gap: 8px; }
+.hud .dots i { width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,.18); transition: background .3s, transform .3s; }
+.hud .dots i.on { background: var(--text); }
+.progress { position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: rgba(255,255,255,.05); z-index: 10; }
+.progress i {
+  position: absolute; inset: 0; transform-origin: left; transform: scaleX(0);
+  background: linear-gradient(90deg, var(--c2), var(--c1));
+  transition: transform .8s cubic-bezier(0.2, 0.7, 0.1, 1);
+}
+
+
+/* ---------- Componentes comunes ---------- */
+.foot {
+  position: absolute; left: 140px; right: 140px; bottom: 84px; margin: 0;
+  font-family: var(--font-mono); font-size: 17px; color: var(--muted); opacity: .8;
+}
+.foot.on { opacity: .8; }
+
+/* Citas */
+.quotes { flex: 1; display: grid; gap: 64px; align-content: center; max-width: 1560px; margin: 50px auto 0; }
+.quote { margin: 0; padding-left: 36px; border-left: 3px solid var(--c); }
+.quote p { font-family: var(--font-display); font-size: 60px; line-height: 1.25; letter-spacing: -.015em; margin: 0; }
+.quote cite { display: block; margin-top: 18px; font-style: normal; font-family: var(--font-mono); font-size: 24px; color: var(--muted); }

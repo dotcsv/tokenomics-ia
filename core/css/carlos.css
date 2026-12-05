@@ -1,0 +1,21 @@
+/* Diapositivas comunes «Hola, soy Carlos» y «¡Eso es todo!» (../slides/hola.js y fin.js) */
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;700&family=Nunito+Sans:ital,wght@0,400;0,700;1,400&display=swap');
+
+.pi, .pi.frag { position: absolute; inset: 0; overflow: hidden; opacity: 1; transform: none; filter: none; }
+.pi p { position: absolute; margin: 0; white-space: nowrap; color: #fff; }
+/* (van sin el nombre de la charla ni el contador) */
+.hud .brand, .hud .right { transition: opacity .6s ease; }
+body:has(.slide.active:is([data-slide="pn-hola"], [data-slide="pn-fin"])) :is(.hud .brand, .hud .right) { opacity: 0; }
+
+.pi-in { opacity: 0; translate: 0 26px; transition: opacity .4s ease, translate .4s ease; }
+.pi.on .pi-in { opacity: 1; translate: 0 0; transition: opacity .9s ease var(--d), translate 1.3s cubic-bezier(.16, 1, .3, 1) var(--d); }
+.pi-logo { position: absolute; width: 333px; height: 333px; }
+.pi p.pi-h { font-family: 'Droid Sans', 'Noto Sans', sans-serif; font-weight: 700; line-height: 1; transform: translateY(-100%); margin-top: .2em; }
+.pi-h span { font-weight: 400; color: #999; }
+.pi-h small { font-size: 29px; }
+.pi-social { position: absolute; height: 46px; }
+.pi-social img { position: absolute; filter: brightness(0) invert(1); }
+.pi-social b { position: absolute; transform: translateY(-50%); font-family: 'Nunito Sans', sans-serif; font-weight: 700; font-size: 37px; color: #f3f3f3; white-space: nowrap; }
+.pi p.pi-mail { font-family: 'Nunito Sans', sans-serif; font-style: italic; color: #f3f3f3; line-height: 1; transform: translateY(-100%); margin-top: .2em; }
+.pi p.pi-li { font-family: 'Nunito Sans', sans-serif; font-size: 37px; color: #efefef; line-height: 1; transform: translateY(-100%); margin-top: .2em; }
+.pi-li i { display: inline-block; width: 8px; height: 8px; background: #efefef; margin-right: 50px; vertical-align: .22em; }
